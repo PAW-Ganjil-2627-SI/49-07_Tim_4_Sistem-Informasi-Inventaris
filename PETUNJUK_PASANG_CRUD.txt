@@ -1,0 +1,53 @@
+INVENTARIS VENDOR — AUTHENTICATION & ROLE ACCESS
+
+Project: Laravel 12
+Folder tujuan contoh: C:\xampp\htdocs\inventaris_yes
+Database contoh: db_inventaris (MySQL XAMPP port 3307)
+
+FITUR
+- Registrasi akun baru tersedia melalui halaman `/register`; setiap akun baru otomatis mendapat role Staff.
+- Guest wajib login untuk membuka modul Vendor.
+- Admin: Read, Create, Update, Delete.
+- Staff: Read, Create, Update. Tidak boleh Delete.
+- Nama dan role user tampil di navbar.
+- Delete dibatasi oleh route middleware dan VendorPolicy/controller.
+
+MENERAPKAN KE FOLDER PROJECT LOKAL
+1. Extract ZIP ini ke folder sementara.
+2. Salin isi folder inventaris_yes ke C:\xampp\htdocs\inventaris_yes.
+3. Pilih Replace jika diminta. Jangan hapus file .env lokal atau folder vendor lokal.
+4. Buka terminal pada folder C:\xampp\htdocs\inventaris_yes.
+5. Jalankan:
+
+   composer dump-autoload
+   php artisan optimize:clear
+   php artisan migrate
+   php artisan db:seed
+
+6. Jalankan:
+
+   php artisan serve
+
+7. Buka http://127.0.0.1:8000/login untuk masuk atau http://127.0.0.1:8000/register untuk membuat akun Staff baru.
+
+AKUN DEMO
+Admin: admin@inventaris.test / Admin123!
+Staff: staff@inventaris.test / Staff123!
+
+PENTING
+- Migration role hanya menambahkan kolom role jika belum ada.
+- Migration vendors mempertahankan tabel vendors lama jika tabel itu sudah ada.
+- DatabaseSeeder hanya membuat/memperbarui dua akun demo tersebut.
+- Jangan gunakan migrate:fresh atau db:wipe pada database yang menyimpan data penting.
+- File .env dan folder vendor tidak disertakan dalam ZIP. Pertahankan .env lokal dan dependency vendor yang sudah terpasang.
+- Password demo hanya untuk tugas/lokal. Jangan gunakan untuk aplikasi produksi.
+
+UJI OTOMATIS
+Jika ekstensi PDO SQLite aktif, jalankan:
+
+   php artisan test
+
+UJI STATIS TANPA DEPENDENCY
+Jalankan:
+
+   php tools/verify-role-setup.php
