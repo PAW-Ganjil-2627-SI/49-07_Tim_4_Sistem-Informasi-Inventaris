@@ -1,0 +1,201 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Oswald", sans-serif;
+    font-optical-sizing: auto;
+    font-weight: 200;
+    font-style: normal;
+
+}
+
+::placeholder{
+    color: black;
+    font-weight: 300;
+}
+
+input{
+    fill: none;
+    background-color: #0956FF;
+    border: none;
+    width: 10vmax;
+    border-left: 2px solid #0A0AFF;
+    border-radius: 7px ;
+}
+
+select{
+    fill: none;
+    background-color: #0956FF;
+    border: none;
+    width: 10vmax;
+    border-left: 2px solid #0A0AFF;
+    border-radius: 7px ;
+}
+
+body{
+    background-color: white;
+}
+
+table{
+    border-spacing: 0;
+}
+
+tr, td, th{
+    border-bottom: 1px solid black;
+}
+
+.Container-Header{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 10% 0 10%;
+    background-color: #0956FF;
+    position: sticky;
+    box-shadow: 3pt;
+}
+
+.Container-Header h1{
+    font-style: normal;
+    font-weight: 700;
+}
+
+.Container-Header a{
+    font-style: normal;
+    font-weight: 500;
+    text-decoration: none;
+    color: black;
+}
+
+.Container-Box-1{
+    border: 1px solid black;
+    border-radius: 12px;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    margin: 20px 10% 0 10%;
+}
+
+.Judul-Box-1 h3{
+    font-style: normal;
+    font-weight: 500;
+    text-decoration: none;
+    color: black;
+}
+
+.Judul-Box-1 p{
+    font-style: normal;
+    font-weight: 300;
+    text-decoration: none;
+    color: black;
+}
+
+.Wrap-Judul-Box-1{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.Wrap-Judul-Box-1 a{
+    font-style: normal;
+    font-weight: 400;
+    text-decoration: none;
+    color: black;
+    border-radius: 7px;
+    width:  8vmax;
+    text-align: center;
+    background-color: #0A0AFF;
+}
+
+
+.Container-Tabel-Barang{
+    border: 1px solid black;
+    border-radius: 12px;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    margin: 20px 10% 0 10%;
+}
+
+.Container-Tambah-Barang{
+    border: 1px solid black;
+    border-radius: 12px;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    margin: 20px 10% 0 10%;
+}
+
+.Container-Tambah-Barang h3{
+    font-style: normal;
+    font-weight: 500;
+    text-decoration: none;
+    color: black;
+}
+
+.Submit-Button{
+    background-color: #0a0aff;
+    color: white;
+    border: none;
+    padding: 7px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background-color 0.3s;
+    min-width: 120px;
+}
+
+.Submit-Button:hover{
+    background-color: #218838;
+}
+
+.Cancel-Button{
+    background-color: #0a0aff;
+    color: white;
+    border: none;
+    padding: 7px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background-color 0.3s;
+    min-width: 120px;
+}
+
+.Cancel-Button:hover{
+    background-color: red;
+}
+
+.Footer-Container{
+    display: flex;
+    align-items: center;
+    justify-content: space-evenly;
+    padding: 0 10% 0 10%;
+    background-color: #0956FF;
+    position: fixed;
+    box-shadow: 3pt;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+}
+
+.Box-detail{
+    border: 1px solid black;
+    border-radius: 12px;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    margin: 20px 10% 0 10%;
+}
+
+.Box-Spesifikasi-Barang{
+    border: 1px solid black;
+    border-radius: 12px;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    margin: 20px 10% 0 10%;
+}
