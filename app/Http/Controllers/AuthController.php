@@ -9,38 +9,43 @@ use Illuminate\Support\Facades\Hash;
 
 class AuthController extends Controller
 {
-    public function showLogin(){
+    public function showLogin()
+    {
         return view('login');
     }
 
-    public function showRegister(){
-    return view('register');
+    public function showRegister()
+    {
+        return view('register');
     }
 
-public function register(Request $request){
-    $request->validate([
-        'username' => 'required|unique:users,username',
-        'password' => 'required|min:6',
-    ]);
+    public function register(Request $request)
+    {
+        $request->validate([
+            'username' => 'required|unique:users,username',
+            'password' => 'required|min:6',
+        ]);
 
-    User::create([
-        'username' => $request->username,
-        'password' => Hash::make($request->password),
-        'role'     => 'staff',
-    ]);
+        User::create([
+            'username' => $request->username,
+            'password' => Hash::make($request->password),
+            'role' => 'staff',
+        ]);
 
-    return redirect()->route('login')->with('success', 'Registrasi berhasil, silakan login.');
+        return redirect()->route('login')->with('success', 'Registrasi berhasil, silakan login.');
     }
 
-    public function Login(Request $request){
+    public function Login(Request $request)
+    {
         $credentials = $request->validate([
             'username' => 'required',
             'password' => 'required',
         ]);
 
         if (Auth::attempt($credentials)) {
-            $request->session()->regenerate();             
-            return redirect()->intended(route('home'));     
+            $request->session()->regenerate();
+
+            return redirect()->intended(route('home'));
         }
 
         return back()
@@ -48,10 +53,12 @@ public function register(Request $request){
             ->onlyInput('username');
     }
 
-    public function Logout(Request $request){
+    public function Logout(Request $request)
+    {
         Auth::logout();                                     // hapus status login
         $request->session()->invalidate();                  // hapus seluruh data session
         $request->session()->regenerateToken();             // token CSRF baru
+
         return redirect()->route('login');
     }
 }

@@ -16,17 +16,16 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
+        // User::factory(10)->create();
+
         User::updateOrCreate(
             ['username' => 'admin'],
-            [
-                'password' => Hash::make('adminpaw'),
-                'role' => 'admin'
-            ]
+            ['password' => Hash::make('admin12345'), 'role' => 'admin']
         );
-        User::create([
-    'username' => 'petugas',
-    'password' => Hash::make('password'),
-    'role'     => 'staff',
-]);
+
+        User::updateOrCreate(
+            ['username' => 'petugas'],
+            ['password' => Hash::make('petugas12345'), 'role' => 'petugas']
+        );
     }
-}   
+}
