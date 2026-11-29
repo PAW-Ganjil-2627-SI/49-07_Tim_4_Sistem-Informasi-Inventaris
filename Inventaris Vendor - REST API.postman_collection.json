@@ -1,0 +1,218 @@
+{
+  "info": {
+    "_postman_id": "8ea9ab95-2ae2-4bb1-9be5-0c9f1f4c3f10",
+    "name": "Inventaris Vendor - REST API",
+    "description": "Pengujian CRUD REST API Vendor sesuai urutan tugas: GET list, GET by ID, POST, PUT, DELETE. API dasar ini tidak menggunakan token.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://127.0.0.1:8000",
+      "type": "string"
+    },
+    {
+      "key": "vendor_id",
+      "value": "1",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "1. GET - Semua Vendor",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/vendors"
+        },
+        "description": "Menampilkan seluruh data vendor. Jika ada data, ID vendor pertama disimpan untuk request GET by ID."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status code 200', function () { pm.response.to.have.status(200); });",
+              "pm.test('Response memiliki daftar data', function () {",
+              "    const json = pm.response.json();",
+              "    pm.expect(json).to.have.property('data');",
+              "    pm.expect(json.data).to.be.an('array');",
+              "});",
+              "const json = pm.response.json();",
+              "if (Array.isArray(json.data) && json.data.length > 0) {",
+              "    pm.collectionVariables.set('vendor_id', String(json.data[0].id));",
+              "}"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. GET - Vendor berdasarkan ID",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/vendors/{{vendor_id}}"
+        },
+        "description": "Mengambil detail satu vendor. Default ID adalah 1; request GET pertama akan menggantinya dengan ID pertama yang ditemukan. Jika tabel kosong, isi variable vendor_id dengan ID yang sudah ada."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status code 200', function () { pm.response.to.have.status(200); });",
+              "pm.test('Response menampilkan satu vendor', function () {",
+              "    const json = pm.response.json();",
+              "    pm.expect(json).to.have.property('data');",
+              "    pm.expect(json.data).to.have.property('id');",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "3. POST - Tambah Vendor",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/vendors"
+        },
+        "description": "Membuat vendor baru. Email dan nama perusahaan memakai timestamp agar lebih unik. ID hasil POST disimpan untuk PUT dan DELETE.",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"company_name\": \"Vendor API Postman {{$timestamp}}\",\n  \"supplier_type\": \"Supplier Umum\",\n  \"status\": \"Aktif\",\n  \"address\": \"Jl. Contoh Nomor 10\",\n  \"city\": \"Bandung\",\n  \"legal_status\": \"Terdaftar\",\n  \"documents_status\": \"Sudah Lengkap\",\n  \"pic_name\": \"Nama PIC Postman\",\n  \"pic_position\": \"Procurement Staff\",\n  \"email\": \"vendor.api.{{$timestamp}}@example.test\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status code 201 Created', function () { pm.response.to.have.status(201); });",
+              "const json = pm.response.json();",
+              "pm.test('Response mengembalikan vendor baru', function () {",
+              "    pm.expect(json).to.have.property('data');",
+              "    pm.expect(json.data).to.have.property('id');",
+              "});",
+              "if (json.data && json.data.id) {",
+              "    pm.collectionVariables.set('vendor_id', String(json.data.id));",
+              "}"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "4. PUT - Ubah Vendor",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/vendors/{{vendor_id}}"
+        },
+        "description": "Memperbarui seluruh field vendor yang dibuat pada request POST. PUT mengharuskan seluruh sepuluh field dikirim.",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"company_name\": \"Vendor API Updated {{$timestamp}}\",\n  \"supplier_type\": \"Supplier Umum\",\n  \"status\": \"Tidak Aktif\",\n  \"address\": \"Jl. Hasil Pengujian Nomor 20\",\n  \"city\": \"Bandung\",\n  \"legal_status\": \"Terdaftar\",\n  \"documents_status\": \"Sudah Lengkap\",\n  \"pic_name\": \"PIC Updated\",\n  \"pic_position\": \"Procurement Manager\",\n  \"email\": \"vendor.updated.{{$timestamp}}@example.test\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status code 200 OK', function () { pm.response.to.have.status(200); });",
+              "pm.test('Data vendor berhasil diperbarui', function () {",
+              "    const json = pm.response.json();",
+              "    pm.expect(json.data.company_name).to.include('Vendor API Updated');",
+              "    pm.expect(json.data.status).to.eql('Tidak Aktif');",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "5. DELETE - Hapus Vendor",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/vendors/{{vendor_id}}"
+        },
+        "description": "Menghapus vendor yang dibuat melalui POST. Response 204 tanpa body merupakan hasil yang benar."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status code 204 No Content', function () { pm.response.to.have.status(204); });",
+              "pm.test('Response tidak memiliki body', function () { pm.expect(pm.response.text()).to.eql(''); });"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

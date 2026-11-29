@@ -120,3 +120,27 @@ Pastikan ekstensi PDO SQLite aktif pada PHP CLI yang digunakan untuk menjalankan
 ## GitHub
 
 File `.env`, folder `vendor`, cache, log, dan database SQLite lokal dikecualikan oleh `.gitignore`. Commit source code dan file konfigurasi contoh (`.env.example`), bukan konfigurasi rahasia lokal.
+
+## REST API Vendor (Postman)
+
+Proyek ini juga menyediakan lima endpoint REST API untuk pengujian CRUD melalui Postman. Implementasi menggunakan Model `Vendor` dan aturan validasi yang sama dengan CRUD web.
+
+| Method | Endpoint | Fungsi | Status sukses |
+|---|---|---|---:|
+| GET | `/api/vendors` | Menampilkan seluruh vendor | 200 |
+| GET | `/api/vendors/{vendor}` | Menampilkan detail vendor | 200 |
+| POST | `/api/vendors` | Menambahkan vendor | 201 |
+| PUT | `/api/vendors/{vendor}` | Memperbarui seluruh field vendor | 200 |
+| DELETE | `/api/vendors/{vendor}` | Menghapus vendor | 204 |
+
+### Menjalankan dan menguji API
+
+```bash
+php artisan optimize:clear
+php artisan route:list --path=api
+php artisan serve
+```
+
+Import `Inventaris Vendor - REST API.postman_collection.json` ke Postman. Untuk POST dan PUT, pilih Body → raw → JSON dan kirim seluruh sepuluh field vendor. Header `Accept: application/json` sudah disertakan dalam setiap request di collection. Panduan screenshot dan langkah pengujian tersedia pada `POSTMAN_API_SETUP.md`.
+
+**Catatan keamanan:** lima endpoint tugas ini mengikuti API CRUD dasar tanpa autentikasi token. Endpoint API dapat dipanggil siapa pun yang dapat mengakses server. Jangan publikasikan konfigurasi ini untuk penggunaan produksi sebelum menambahkan autentikasi dan otorisasi API. Autentikasi session dan pembatasan role pada route web tetap dipertahankan.
