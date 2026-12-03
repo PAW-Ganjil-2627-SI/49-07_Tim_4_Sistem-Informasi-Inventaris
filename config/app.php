@@ -54,6 +54,9 @@ return [
 
     'url' => env('APP_URL', 'http://localhost'),
 
+    // Invitation code required when registering a new Admin account.
+    'admin_registration_code' => env('ADMIN_REGISTRATION_CODE', ''),
+
     /*
     |--------------------------------------------------------------------------
     | Application Timezone

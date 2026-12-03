@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>Login — Sistem Gudang</title>
+    <title>Login — Sistem Informasi Inventaris</title>
     <link rel="stylesheet" href="{{ asset('css/style.css') }}">
     <style>
         .login-page{min-height:100vh;display:grid;place-items:center;padding:24px;background:radial-gradient(circle at top left,#e9efff 0,#f5f7fb 42%,#f5f7fb 100%)}
@@ -21,8 +21,8 @@
     <main class="login-page">
         <section class="login-card" aria-labelledby="auth-title">
             <div class="login-brand">
-                <span class="brand-mark">SG</span>
-                <span class="brand-copy"><strong>Sistem Gudang</strong><small>Warehouse Management</small></span>
+                <span class="brand-mark">SI</span>
+                <span class="brand-copy"><strong>Sistem Informasi Inventaris</strong><small>Inventory Management</small></span>
             </div>
             <h1 id="auth-title">Masuk ke akun</h1>
             <p class="login-subtitle">Gunakan akun yang telah didaftarkan untuk mengakses data rak gudang.</p>

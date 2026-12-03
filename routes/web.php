@@ -1,58 +1,49 @@
 <?php
 
-use App\Http\Controllers\RakController;
-use Illuminate\Support\Facades\Route;
-use Illuminate\Support\Facades\DB;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\KatalogController;
+use App\Http\Controllers\PerawatanArmadaController;
+use App\Http\Controllers\RakController;
+use App\Http\Controllers\VendorController;
+use Illuminate\Support\Facades\Route;
 
-
-// Halaman utama -> login
 Route::get('/', fn () => redirect()->route('login'));
 
-// Login & logout
-Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
-Route::post('/login', [AuthController::class, 'login'])->name('login.proses');
-Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
+Route::middleware('guest')->group(function (): void {
+    Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
+    Route::post('/login', [AuthController::class, 'login'])->middleware('throttle:5,1')->name('login.proses');
+    Route::get('/register', [AuthController::class, 'showRegister'])->name('register');
+    Route::post('/register', [AuthController::class, 'register'])->middleware('throttle:5,1')->name('register.proses');
+});
 
-// Admin + Staff: lihat, tambah, ubah
-Route::middleware(['auth', 'role:admin,staff'])->group(function () {
+Route::post('/logout', [AuthController::class, 'logout'])->middleware('auth')->name('logout');
+
+Route::middleware(['auth', 'role:admin,staff'])->group(function (): void {
+    // Modul Rak
     Route::get('/rak', [RakController::class, 'daftar'])->name('rak.index');
     Route::get('/rak/create', [RakController::class, 'create'])->name('rak.create');
     Route::post('/rak', [RakController::class, 'store'])->name('rak.store');
     Route::get('/rak/{id}/edit', [RakController::class, 'edit'])->name('rak.edit');
     Route::put('/rak/{id}', [RakController::class, 'update'])->name('rak.update');
+
+    // Modul Vendor
+    Route::resource('vendors', VendorController::class)->except('destroy');
+
+    // Modul Armada
+    Route::get('/armada', fn () => view('armada.dashboard'))->name('armada.index');
+    Route::get('/perawatan', [PerawatanArmadaController::class, 'index'])->name('perawatan.index');
+    Route::get('/perawatan/create', [PerawatanArmadaController::class, 'create'])->name('perawatan.create');
+    Route::post('/perawatan', [PerawatanArmadaController::class, 'store'])->name('perawatan.store');
+    Route::get('/perawatan/{id}/edit', [PerawatanArmadaController::class, 'edit'])->whereNumber('id')->name('perawatan.edit');
+    Route::put('/perawatan/{id}', [PerawatanArmadaController::class, 'update'])->whereNumber('id')->name('perawatan.update');
+
+    // Modul Katalog
+    Route::resource('katalog', KatalogController::class)->except('destroy');
 });
 
-// Hanya Admin: hapus
-Route::middleware(['auth', 'role:admin'])->group(function () {
+Route::middleware(['auth', 'role:admin'])->group(function (): void {
     Route::delete('/rak/{id}', [RakController::class, 'destroy'])->name('rak.destroy');
-});
-
-Route::get('/register', [AuthController::class, 'showRegister'])->name('register');
-Route::post('/register', [AuthController::class, 'register'])->name('register.proses');
-// Route Create & Store (Tambah Data)
-Route::get('/rak/create', [RakController::class, 'create'])->name('rak.create');
-Route::post('/rak', [RakController::class, 'store'])->name('rak.store');
-
-// Route Edit & Update (Ubah Data)
-Route::get('/rak/{id}/edit', [RakController::class, 'edit'])->name('rak.edit');
-Route::put('/rak/{id}', [RakController::class, 'update'])->name('rak.update');
-
-// Route Destroy (Hapus Data) -> Pastikan method-nya 'destroy'
-Route::delete('/rak/{id}', [RakController::class, 'destroy'])->name('rak.destroy');
-
-Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
-Route::post('/login', [AuthController::class, 'login'])->name('login.proses');
-
-// Route Logout
-Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
-
-// Test Koneksi Database
-Route::get('/tes-koneksi', function () {
-    try {
-        DB::connection()->getPdo();
-        return "DB berhasil connect!";
-    } catch (\Exception $e) {
-        return "DB gagal connect: " . $e->getMessage();
-    }
+    Route::delete('/vendors/{vendor}', [VendorController::class, 'destroy'])->name('vendors.destroy');
+    Route::delete('/perawatan/{id}', [PerawatanArmadaController::class, 'destroy'])->whereNumber('id')->name('perawatan.destroy');
+    Route::delete('/katalog/{katalog}', [KatalogController::class, 'destroy'])->name('katalog.destroy');
 });

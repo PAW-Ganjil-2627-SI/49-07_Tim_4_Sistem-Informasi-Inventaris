@@ -1,58 +1,78 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Sistem Informasi Inventaris — Tim 4
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Aplikasi Laravel 13 yang menggabungkan empat modul: Rak Gudang, Direktori Vendor, Armada Operasional, dan Katalog Barang.
 
-## About Laravel
+## Persyaratan
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+- PHP 8.3 atau lebih baru
+- Composer
+- MySQL 8.x (atau MariaDB yang kompatibel)
+- Ekstensi PHP Laravel yang diwajibkan oleh `composer.json`
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
-
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
-
-## Learning Laravel
-
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
-
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
-
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
-
-## Agentic Development
-
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+## Instalasi lokal
 
 ```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+composer install
+cp .env.example .env
+php artisan key:generate
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+Buat database MySQL bernama `db_inventaris`, lalu sesuaikan `DB_HOST`, `DB_PORT`, `DB_DATABASE`, `DB_USERNAME`, dan `DB_PASSWORD` pada `.env`. Untuk XAMPP yang memakai port `3307`, nilai `DB_PORT` pada `.env.example` sudah disesuaikan.
 
-## Contributing
+Jalankan migration dan seeder tanpa menghapus tabel atau data yang sudah ada:
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+```bash
+php artisan migrate --seed
+php artisan serve
+```
 
-## Code of Conduct
+`migrate:fresh --seed` hanya boleh digunakan pada database pengembangan yang memang siap dihapus seluruh tabel dan datanya.
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+Buka `http://127.0.0.1:8000`.
 
-## Security Vulnerabilities
+## Akun demo
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+| Role | Username | Password |
+|---|---|---|
+| Admin | `admin` | `adminpaw` |
+| Staff | `petugas` | `password` |
 
-## License
+Ganti password demo sebelum aplikasi dipublikasikan atau digunakan dengan data nyata.
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+Kode undangan Admin untuk konfigurasi contoh: `SIIG-Admin-Register-2026!`. Nilai ini dibaca dari `ADMIN_REGISTRATION_CODE` di `.env`; ganti dengan kode pribadi sebelum aplikasi dibagikan atau dijalankan di jaringan bersama.
+
+## Modul
+
+- **Rak:** data zona, lorong, level, kapasitas, dan isi rak.
+- **Vendor:** profil supplier, alamat kantor, legalitas, status dokumen, serta kontak PIC.
+- **Armada:** dashboard Forklift, Troli, dan Pick-up serta jadwal perawatan berdasarkan nomor seri.
+- **Katalog:** kode, nama, kategori, spesifikasi teknis, satuan, dan stok barang.
+
+## API endpoints
+
+Semua route API otomatis memiliki prefix `/api` dan nama route `api.*`:
+
+- `/api/rak`
+- `/api/vendors`
+- `/api/perawatan-armada`
+- `/api/katalog`
+
+Setiap resource mendukung operasi API Resource Laravel (GET index/show, POST store, PUT/PATCH update, DELETE destroy).
+
+**Catatan keamanan API:** versi integrasi ini mempertahankan API Resource dari proyek sumber untuk pengujian Postman dan belum menambahkan mekanisme autentikasi token. Karena itu endpoint API belum menerapkan pembatasan role admin/staff yang sama dengan route web. Jangan mengekspos API ini ke jaringan publik sebelum menambahkan autentikasi dan otorisasi API.
+
+## Aturan akses web
+
+- Admin dan Staff dapat melihat, menambah, dan mengubah data.
+- Hanya Admin yang dapat menghapus data.
+- Halaman Register menyediakan pilihan role `Staff` atau `Admin`.
+- Pendaftaran role `Admin` wajib memakai kode undangan yang diatur melalui `ADMIN_REGISTRATION_CODE` di `.env`; role tidak diberikan hanya berdasarkan nilai form.
+- Ganti kode undangan contoh sebelum aplikasi dipublikasikan atau digunakan di jaringan bersama.
+- Semua halaman modul memerlukan login.
+
+## Catatan integrasi
+
+- Proyek Main dipakai sebagai fondasi Laravel dan dependency.
+- Model User, autentikasi username, middleware `CheckRole`, konfigurasi inti, dan lockfile Composer berasal dari Main.
+- File inti/authentication dari proyek Vendor, Armada, dan Katalog tidak digabungkan.
+- Tampilan memakai `public/css/style.css` milik Main; view Katalog ditulis ulang dan view Armada dipindahkan ke direktori modul.

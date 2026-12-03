@@ -1,0 +1,8 @@
+@extends('layouts.app')
+@section('title', 'Detail Barang')
+@section('page_title', 'Detail Barang')
+@section('content')
+    <div class="page-heading compact-heading"><div><p class="eyebrow">KATALOG BARANG <span>/</span> DETAIL</p><h1>{{ $katalog->nama }}</h1><p class="page-description">Informasi lengkap master data barang.</p></div><div class="heading-actions"><a href="{{ route('katalog.index') }}" class="btn btn-secondary">← Kembali</a><a href="{{ route('katalog.edit', $katalog->kode) }}" class="btn btn-primary">Edit Barang</a></div></div>
+    <section class="panel detail-panel"><div class="panel-header"><div><h2>Informasi Barang</h2><p>Identitas dan spesifikasi teknis.</p></div><span class="type-pill">{{ $katalog->kode }}</span></div><div class="detail-grid"><div class="detail-item"><span>Kode Barang</span><strong>{{ $katalog->kode }}</strong></div><div class="detail-item"><span>Nama Barang</span><strong>{{ $katalog->nama }}</strong></div><div class="detail-item"><span>Kategori</span><strong>{{ $katalog->kategori }}</strong></div><div class="detail-item"><span>Satuan</span><strong>{{ $katalog->satuan }}</strong></div><div class="detail-item"><span>Stok</span><strong>{{ number_format($katalog->stok, 0, ',', '.') }}</strong></div><div class="detail-item detail-wide"><span>Spesifikasi Teknis</span><strong>{{ $katalog->spesifikasi_teknis }}</strong></div></div></section>
+    @if (auth()->user()->isAdmin())<div class="detail-bottom-actions"><form action="{{ route('katalog.destroy', $katalog->kode) }}" method="POST" onsubmit="return confirm('Hapus barang ini?')">@csrf @method('DELETE')<button type="submit" class="btn btn-danger">Hapus Barang</button></form></div>@endif
+@endsection

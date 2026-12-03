@@ -11,22 +11,16 @@ class DatabaseSeeder extends Seeder
 {
     use WithoutModelEvents;
 
-    /**
-     * Seed the application's database.
-     */
     public function run(): void
     {
-        User::updateOrCreate(
+        User::firstOrCreate(
             ['username' => 'admin'],
-            [
-                'password' => Hash::make('adminpaw'),
-                'role' => 'admin'
-            ]
+            ['password' => Hash::make('adminpaw'), 'role' => 'admin'],
         );
-        User::create([
-    'username' => 'petugas',
-    'password' => Hash::make('password'),
-    'role'     => 'staff',
-]);
+
+        User::firstOrCreate(
+            ['username' => 'petugas'],
+            ['password' => Hash::make('password'), 'role' => 'staff'],
+        );
     }
-}   
+}

@@ -4,14 +4,13 @@ namespace App\Http\Controllers;
 
 use App\Models\Rak;
 use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
 
 class RakController extends Controller
 {
     public function daftar()
     {
-    
         $rak = Rak::orderByDesc('Kode_Rak')->get();
-
         return view('rak.index', compact('rak'));
     }
 
@@ -22,64 +21,44 @@ class RakController extends Controller
 
     public function store(Request $request)
     {
-        $request->validate([
-            'Kode_Rak'  => 'required|unique:rak,Kode_Rak',
-            'Zona'      => 'required',
-            'Lorong'    => 'required',
-            'Level'     => 'required|integer',
-            'kapasitas' => 'required|integer',
-            'isi_rak'   => 'required',
+        $validated = $request->validate([
+            'Kode_Rak' => ['required', 'string', 'max:100', 'unique:rak,Kode_Rak'],
+            'Zona' => ['required', 'string', 'max:100'],
+            'Lorong' => ['required', 'string', 'max:100'],
+            'Level' => ['required', 'integer', 'min:1'],
+            'kapasitas' => ['required', 'integer', 'min:0'],
+            'isi_rak' => ['nullable', 'string', 'max:100'],
         ]);
 
-        Rak::create([
-            'Kode_Rak'  => $request->Kode_Rak,
-            'Zona'      => $request->Zona,
-            'Lorong'    => $request->Lorong,
-            'Level'     => $request->Level,
-            'kapasitas' => $request->kapasitas,
-            'isi_rak'   => $request->isi_rak,
-        ]);
-
-        return redirect()->route('rak.index')->with('success', 'Data rak berhasil ditambahkan!');
+        Rak::create($validated);
+        return redirect()->route('rak.index')->with('success', 'Data rak berhasil ditambahkan.');
     }
 
-    public function edit($id)
+    public function edit(string $id)
     {
         $rak = Rak::findOrFail($id);
         return view('rak.edit', compact('rak'));
     }
 
-    public function update(Request $request, $id)
+    public function update(Request $request, string $id)
     {
         $rak = Rak::findOrFail($id);
-
-        $request->validate([
-            'Kode_Rak'  => 'required',
-            'Zona'      => 'required',
-            'Lorong'    => 'required',
-            'Level'     => 'required|integer',
-            'kapasitas' => 'required|integer',
-            'isi_rak'   => 'required',
+        $validated = $request->validate([
+            'Kode_Rak' => ['required', 'string', 'max:100', Rule::unique('rak', 'Kode_Rak')->ignore($rak->getKey(), 'Kode_Rak')],
+            'Zona' => ['required', 'string', 'max:100'],
+            'Lorong' => ['required', 'string', 'max:100'],
+            'Level' => ['required', 'integer', 'min:1'],
+            'kapasitas' => ['required', 'integer', 'min:0'],
+            'isi_rak' => ['nullable', 'string', 'max:100'],
         ]);
 
-        $rak->update([
-            'Kode_Rak'  => $request->Kode_Rak,
-            'Zona'      => $request->Zona,
-            'Lorong'    => $request->Lorong,
-            'Level'     => $request->Level,
-            'kapasitas' => $request->kapasitas,
-            'isi_rak'   => $request->isi_rak,
-        ]);
-
-        return redirect()->route('rak.index')->with('success', 'Data rak berhasil diperbarui!');
+        $rak->update($validated);
+        return redirect()->route('rak.index')->with('success', 'Data rak berhasil diperbarui.');
     }
 
-    
-    public function destroy($id)
+    public function destroy(string $id)
     {
-        $rak = Rak::findOrFail($id);
-        $rak->delete();
-
-        return redirect()->route('rak.index')->with('success', 'Data rak berhasil dihapus!');
+        Rak::findOrFail($id)->delete();
+        return redirect()->route('rak.index')->with('success', 'Data rak berhasil dihapus.');
     }
 }
